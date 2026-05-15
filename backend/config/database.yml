@@ -1,0 +1,20 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch('RAILS_MAX_THREADS', 5) %>
+  host: <%= ENV.fetch('PGHOST', 'localhost') %>
+  port: <%= ENV.fetch('PGPORT', 5432) %>
+  username: <%= ENV.fetch('PGUSER', ENV['USER']) %>
+  password: <%= ENV.fetch('PGPASSWORD', '') %>
+
+development:
+  <<: *default
+  database: ivf_call_assist_development
+
+test:
+  <<: *default
+  database: ivf_call_assist_test
+
+production:
+  <<: *default
+  database: <%= ENV.fetch('PGDATABASE', 'ivf_call_assist_production') %>

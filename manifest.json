@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "IVF Call Assist",
+  "version": "0.1.0",
+  "description": "Capture Google Meet tab audio and POST 16 kHz WAV chunks to a configured backend.",
+  "permissions": ["tabCapture", "offscreen", "storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "IVF Call Assist"
+  }
+}
